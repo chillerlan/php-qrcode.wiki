@@ -4,11 +4,12 @@ Usage
 - [[Installation]]
 - [[Quickstart]]
 - [[Advanced usage]]
-- [[Examples]]
 
 Customizing
 - [[Custom output interface]]
 - [[Custom module values]]
+
+Examples
 
 Public API
 - [[QRCode]]
