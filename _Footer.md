@@ -1,1 +1,1 @@
-If you <3 the packageand you want to support the development you can donate DOGE to following address: DEZMtHjjmMKnp2ycG5hqpViNF5G3BoTZBp. Thank you! :)
+If you <3 the package and you want to support the development you can donate DOGE to following address: `DEZMtHjjmMKnp2ycG5hqpViNF5G3BoTZBp`. Thank you! :)
