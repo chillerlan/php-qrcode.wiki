@@ -6,9 +6,20 @@ $data = 'otpauth://totp/test?secret=B3JX4VCVJDVNXNZ5&issuer=chillerlan.net';
 echo '<img src="'.(new QRCode)->render($data).'" alt="QR Code" />';
 ```
 
-<p align="center">
-	<img alt="QR codes are awesome!" src="https://raw.githubusercontent.com/chillerlan/php-qrcode/main/examples/example_image.png">
-	<img alt="QR codes are awesome!" src="https://raw.githubusercontent.com/chillerlan/php-qrcode/main/examples/example_svg.png">
-</p>
+See [Advanced usage](https://github.com/chillerlan/php-qrcode/wiki/Advanced-usage) for a more in-depth usage guide.
+Also, have a look [in the examples folder](https://github.com/chillerlan/php-qrcode/tree/main/examples) for some more usage examples.
 
-Wait, what was that? Please again, slower! See [[Advanced usage]] on the wiki.
+### Reading QR Codes
+
+Using the built-in QR Code reader is pretty straight-forward:
+```php
+$result = (new QRCode)->readFromFile('path/to/file.png'); // -> DecoderResult
+
+// you can now use the result instance...
+$content = $result->data;
+$matrix  = $result->getMatrix(); // -> QRMatrix
+
+// ...or simply cast it to string to get the content:
+$content = (string)$result;
+```
+It's generally a good idea to wrap the reading in a try/catch block to handle any errors that may occur in the process.
