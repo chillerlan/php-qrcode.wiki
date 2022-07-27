@@ -14,6 +14,7 @@ Output interfaces
 Customizing
 - [[Custom output interface]]
 - [[Custom module values]]
+- [[QROutputAbstract]]
 
 Examples
 
