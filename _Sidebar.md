@@ -21,3 +21,4 @@ Public API
 - [[QRCode]]
 - [[QRMatrix]]
 - [[QROptions]]
+- [[QROutputInterface]]
