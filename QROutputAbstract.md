@@ -69,16 +69,16 @@ One of the last steps before output is iterating over the whole matrix and assig
 
 In the most basic example we'll just call it with a very simple callback:
 ```php
-		$paths = $this->collectModules(fn(int $x, int $y):string => sprintf('M%1$s %2$s h1 v1 h-1Z', $x, $y));
+	$paths = $this->collectModules(fn(int $x, int $y):string => sprintf('M%1$s %2$s h1 v1 h-1Z', $x, $y));
 ```
 That's it! You now have a handy array with the modules sorted by `$M_TYPE` (`array_keys($this->moduleValues)`), which you can iterate over and `implode()` as you prefer:
 ```php
-		$svgPaths = [];
+	$svgPaths = [];
 
-		foreach($paths as $M_TYPE => $modules){
-			// do stuff
-			$svgPaths [] = sprintf('<path class="path-%s" d="%s"/>', $M_TYPE, implode(' ', $modules));
-		}
+	foreach($paths as $M_TYPE => $modules){
+		// do stuff
+		$svgPaths [] = sprintf('<path class="path-%s" d="%s"/>', $M_TYPE, implode(' ', $modules));
+	}
 
-		return implode($this->options->eol, $svgPaths);
+	return implode($this->options->eol, $svgPaths);
 ```
