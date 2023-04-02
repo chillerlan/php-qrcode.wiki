@@ -1,10 +1,30 @@
+Import the main class(es) and include the autoloader (if necessary):
+```php
+use chillerlan\QRCode\{QRCode, QROptions};
+
+require_once __DIR__.'/../vendor/autoload.php';
+```
+
 We want to encode this URI for a mobile authenticator into a QRcode image:
 ```php
-$data = 'otpauth://totp/test?secret=B3JX4VCVJDVNXNZ5&issuer=chillerlan.net';
+$data   = 'otpauth://totp/test?secret=B3JX4VCVJDVNXNZ5&issuer=chillerlan.net';
+$qrcode = (new QRCode)->render($data);
 
-// quick and simple:
-echo '<img src="'.(new QRCode)->render($data).'" alt="QR Code" />';
+printf('<img src="%s" alt="QR Code" />', $qrcode);
 ```
+
+Configuration using `QROptions`:
+
+```php
+$options = new QROptions;
+$options->version     = 7;
+$options->imageBase64 = false; // output raw image, SVG by default
+
+header('Content-type: image/svg+xml');
+
+echo (new QRCode($options))->render($data);
+```
+
 
 See [Advanced usage](https://github.com/chillerlan/php-qrcode/wiki/Advanced-usage) for a more in-depth usage guide.
 Also, have a look [in the examples folder](https://github.com/chillerlan/php-qrcode/tree/main/examples) for some more usage examples.
