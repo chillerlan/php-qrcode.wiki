@@ -1,9 +1,13 @@
+## Import the library
+
 Import the main class(es) and include the autoloader (if necessary):
 ```php
 use chillerlan\QRCode\{QRCode, QROptions};
 
 require_once __DIR__.'/../vendor/autoload.php';
 ```
+
+## Create your first QR Code
 
 We want to encode this URI for a mobile authenticator into a QRcode image:
 ```php
@@ -12,6 +16,8 @@ $qrcode = (new QRCode)->render($data);
 
 printf('<img src="%s" alt="QR Code" />', $qrcode);
 ```
+
+### Configuration
 
 Configuration using `QROptions`:
 
@@ -25,21 +31,33 @@ header('Content-type: image/svg+xml');
 echo (new QRCode($options))->render($data);
 ```
 
-
 See [Advanced usage](https://github.com/chillerlan/php-qrcode/wiki/Advanced-usage) for a more in-depth usage guide.
 Also, have a look [in the examples folder](https://github.com/chillerlan/php-qrcode/tree/main/examples) for some more usage examples.
 
-### Reading QR Codes
+
+## Reading QR Codes
 
 Using the built-in QR Code reader is pretty straight-forward:
 ```php
-$result = (new QRCode)->readFromFile('path/to/file.png'); // -> DecoderResult
+try{
+	$result = (new QRCode)->readFromFile('path/to/file.png'); // -> DecoderResult
+}
+catch(Throwable $exception){
+	// handle exception...
+	// throw ...
+}
 
 // you can now use the result instance...
 $content = $result->data;
-$matrix  = $result->getMatrix(); // -> QRMatrix
 
-// ...or simply cast it to string to get the content:
+// ...or simply cast the result instance to string to get the content
 $content = (string)$result;
 ```
 It's generally a good idea to wrap the reading in a try/catch block to handle any errors that may occur in the process.
+
+The matrix object from the reader result can be reused:
+```php
+$qrcode = (new QRCode($options))->renderMatrix($result->getMatrix());
+
+// do stuff...
+```
