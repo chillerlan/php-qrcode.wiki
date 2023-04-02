@@ -1,7 +1,18 @@
+## Requirements
+- PHP 7.4+
+	- [`ext-mbstring`](https://www.php.net/manual/book.mbstring.php)
+	- optional:
+		- [`ext-fileinfo`](https://www.php.net/manual/book.fileinfo.php) (required by `QRImagick` output)
+		- [`ext-gd`](https://www.php.net/manual/book.image)
+		- [`ext-imagick`](https://github.com/Imagick/imagick) with [ImageMagick](https://imagemagick.org) installed
+		- [`setasign/fpdf`](https://github.com/setasign/fpdf) for the PDF output module
+
+For the QR Code reader, either `ext-gd` or `ext-imagick` is required!
+
 **[Composer](https://getcomposer.org) is required to install this package. Please do not open an issue to complain about "monopolizing the implementation" or similar.**
 
 
-## composer.json
+## Install via [`composer.json`](https://getcomposer.org/doc/04-schema.md)
 
 ```json
 {
@@ -31,7 +42,7 @@ If your application supports older PHP versions and uses the basic `QRCode` synt
 Most of the v2.0 API remains unchanged throughout the several versions up to v4.x, however, please test and verify the expected output before you deploy such a switch.
 
 
-## Terminal
+## Install via terminal
 
 `composer require chillerlan/php-qrcode`
 
