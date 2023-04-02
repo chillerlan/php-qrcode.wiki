@@ -64,12 +64,20 @@ With that said, I'll leave you with this info:
 
 ## Supported PHP versions & extension requirements
 
-| version | branch                                                              | PHP              | required extensions      | optional extensions                                     | info                      |
-|---------|---------------------------------------------------------------------|------------------|--------------------------|---------------------------------------------------------|---------------------------|
-| **v5**  | [`dev-main`](https://github.com/chillerlan/php-qrcode/tree/main)    | `^7.4 \|\| ^8.0` | `ext-mbstring`           | `ext-gd` or `ext-imagick` required for reading QR Codes |                           |
-| **v4**  | [`^4.3`](https://github.com/chillerlan/php-qrcode/tree/v4.3.x)      | `^7.4 \|\| ^8.0` | `ext-gd`, `ext-mbstring` | `ext-imagick`                                           |                           |
-| **v3**  | [`^3.4.1`](https://github.com/chillerlan/php-qrcode/tree/v3.2.x)    | `^7.2`           | `ext-gd`, `ext-mbstring` |                                                         | v3.4.1 also supports PHP8 |
-| **v2**  | [`^2.0`](https://github.com/chillerlan/php-qrcode/tree/v2.0.x)      | `>=7.0.3`        | `ext-gd`, `ext-mbstring` |                                                         |                           |
-| **v1**  | [`^1.0`](https://github.com/chillerlan/php-qrcode/tree/v2.0.x-php5) | `>=5.6`          | `ext-gd`, `ext-mbstring` |                                                         | please let PHP 5 die!     |
+The PHP built-in extensions [GdImage](https://www.php.net/manual/book.image.php) and [mbstring](https://www.php.net/manual/book.mbstring.php) are used across all versions, [ImageMagick](https://www.php.net/manual/book.imagick.php) is optional since v3.x.
+
+| version | branch                                                              | PHP              | supported | required extensions      | optional extensions                                                                            | info                      |
+|---------|---------------------------------------------------------------------|------------------|-----------|--------------------------|------------------------------------------------------------------------------------------------|---------------------------|
+| **v5**  | [`dev-main`](https://github.com/chillerlan/php-qrcode/tree/main)    | `^7.4 \|\| ^8.0` | yes       | `ext-mbstring`           | `ext-gd` or `ext-imagick` required for reading QR Codes, `ext-fileinfo` is used in `QRImagick` |                           |
+| **v4**  | [`^4.3`](https://github.com/chillerlan/php-qrcode/tree/v4.3.x)      | `^7.4 \|\| ^8.0` | yes       | `ext-gd`, `ext-mbstring` | `ext-imagick`                                                                                  |                           |
+| **v3**  | [`^3.4.1`](https://github.com/chillerlan/php-qrcode/tree/v3.2.x)    | `^7.2`           | no        | `ext-gd`, `ext-mbstring` | `ext-imagick`                                                                                  | v3.4.1 also supports PHP8 |
+| **v2**  | [`^2.0`](https://github.com/chillerlan/php-qrcode/tree/v2.0.x)      | `>=7.0.3`        | no        | `ext-gd`, `ext-mbstring` |                                                                                                |                           |
+| **v1**  | [`^1.0`](https://github.com/chillerlan/php-qrcode/tree/v2.0.x-php5) | `>=5.6`          | no        | `ext-gd`, `ext-mbstring` |                                                                                                | please let PHP 5 die!     |
 
 PSA: [PHP versions < 8.0 are EOL](https://www.php.net/supported-versions.php) and therefore the respective `QRCode` versions are also no longer supported!
+
+### ImageMagick
+
+Please follow the installation guides for your operating system:
+- ImageMagick: https://imagemagick.org/script/download.php
+- PHP `ext-imagick`: https://github.com/Imagick/imagick
