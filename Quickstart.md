@@ -54,10 +54,3 @@ $content = $result->data;
 $content = (string)$result;
 ```
 It's generally a good idea to wrap the reading in a try/catch block to handle any errors that may occur in the process.
-
-The matrix object from the reader result can be reused:
-```php
-$qrcode = (new QRCode($options))->renderMatrix($result->getMatrix());
-
-// do stuff...
-```
