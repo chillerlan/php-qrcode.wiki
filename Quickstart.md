@@ -54,3 +54,10 @@ $content = $result->data;
 $content = (string)$result;
 ```
 It's generally a good idea to wrap the reading in a try/catch block to handle any errors that may occur in the process.
+
+
+## Notes
+The QR encoder, especially the subroutines for mask pattern testing, can cause high CPU load on increased matrix size.
+You can avoid a part of this load by choosing a fast output module, like SVG.
+Oh hey and don't forget to sanitize any user input!
+
