@@ -9,7 +9,7 @@
 
 For the QR Code reader, either `ext-gd` or `ext-imagick` is required!
 
-**[Composer](https://getcomposer.org) is required to install this package. Please do not open an issue to complain about "monopolizing the implementation" or similar.**
+**[Composer](https://getcomposer.org) is required to install this package. Please do not open an issue to complain about "monopolizing the implementation" or similar - we've been there before.**
 
 
 ## Install via [`composer.json`](https://getcomposer.org/doc/04-schema.md)
@@ -34,12 +34,12 @@ If your application supports older PHP versions and uses the basic `QRCode` synt
 {
 	"require": {
 		"php": "^7.0 || ^8.0",
-		"chillerlan/php-qrcode": "^2.0 || ^3.4 || ^4.3"
+		"chillerlan/php-qrcode": "^2.0 || ^3.4 || ^4.3 || ^5.0"
 	}
 }
 ```
 
-Most of the v2.0 API remains unchanged throughout the several versions up to v4.x, however, please test and verify the expected output before you deploy such a switch.
+Most of the v2.0 API remains unchanged throughout the several versions up to v5.x, however, please test and verify the expected output before you deploy such a switch.
 
 
 ## Install via terminal
@@ -50,6 +50,27 @@ If you want to install the package from a specific tag or commit, do as follows:
 
 - `composer require chillerlan/php-qrcode:4.3.4`
 - `composer require chillerlan/php-qrcode:dev-main#f15b0afe9d4128bf734c3bf1bcffae72bf7b3e53`
+
+## Supported PHP versions & extension requirements
+
+The PHP built-in extensions [GdImage](https://www.php.net/manual/book.image.php) and [mbstring](https://www.php.net/manual/book.mbstring.php) are used across all versions, [ImageMagick](https://www.php.net/manual/book.imagick.php) is optional since v3.x.
+
+| version | branch/tag                                                           | PHP              | supported | required extensions      | optional extensions                                                                            | info                      |
+|---------|----------------------------------------------------------------------|------------------|-----------|--------------------------|------------------------------------------------------------------------------------------------|---------------------------|
+| **v5**  | [`dev-main`](https://github.com/chillerlan/php-qrcode/tree/main)     | `^7.4 \|\| ^8.0` | yes       | `ext-mbstring`           | `ext-gd` or `ext-imagick` required for reading QR Codes, `ext-fileinfo` is used in `QRImagick` |                           |
+| **v4**  | [`4.3.4`](https://github.com/chillerlan/php-qrcode/tree/v4.3.x)      | `^7.4 \|\| ^8.0` | yes       | `ext-gd`, `ext-mbstring` | `ext-imagick`                                                                                  |                           |
+| **v3**  | [`3.4.1`](https://github.com/chillerlan/php-qrcode/tree/v3.2.x)      | `^7.2`           | no        | `ext-gd`, `ext-mbstring` | `ext-imagick`                                                                                  | v3.4.1 also supports PHP8 |
+| **v2**  | [`2.0.8`](https://github.com/chillerlan/php-qrcode/tree/v2.0.x)      | `>=7.0.3`        | no        | `ext-gd`, `ext-mbstring` |                                                                                                |                           |
+| **v1**  | [`1.0.9`](https://github.com/chillerlan/php-qrcode/tree/v2.0.x-php5) | `>=5.6`          | no        | `ext-gd`, `ext-mbstring` |                                                                                                | please let PHP 5 die!     |
+
+PSA: [PHP versions < 8.0 are EOL](https://www.php.net/supported-versions.php) and therefore the respective `QRCode` versions are also no longer supported!
+
+
+## ImageMagick
+
+Please follow the installation guides for your operating system:
+- ImageMagick: https://imagemagick.org/script/download.php
+- PHP `ext-imagick`: https://github.com/Imagick/imagick
 
 
 ## Manual installation
@@ -71,24 +92,3 @@ With that said, I'll leave you with this info:
 - extract the files into your library folder
 - include the files manually or with whatever autoloader you are using
 - good luck!
-
-
-## Supported PHP versions & extension requirements
-
-The PHP built-in extensions [GdImage](https://www.php.net/manual/book.image.php) and [mbstring](https://www.php.net/manual/book.mbstring.php) are used across all versions, [ImageMagick](https://www.php.net/manual/book.imagick.php) is optional since v3.x.
-
-| version | branch                                                              | PHP              | supported | required extensions      | optional extensions                                                                            | info                      |
-|---------|---------------------------------------------------------------------|------------------|-----------|--------------------------|------------------------------------------------------------------------------------------------|---------------------------|
-| **v5**  | [`dev-main`](https://github.com/chillerlan/php-qrcode/tree/main)    | `^7.4 \|\| ^8.0` | yes       | `ext-mbstring`           | `ext-gd` or `ext-imagick` required for reading QR Codes, `ext-fileinfo` is used in `QRImagick` |                           |
-| **v4**  | [`^4.3`](https://github.com/chillerlan/php-qrcode/tree/v4.3.x)      | `^7.4 \|\| ^8.0` | yes       | `ext-gd`, `ext-mbstring` | `ext-imagick`                                                                                  |                           |
-| **v3**  | [`^3.4.1`](https://github.com/chillerlan/php-qrcode/tree/v3.2.x)    | `^7.2`           | no        | `ext-gd`, `ext-mbstring` | `ext-imagick`                                                                                  | v3.4.1 also supports PHP8 |
-| **v2**  | [`^2.0`](https://github.com/chillerlan/php-qrcode/tree/v2.0.x)      | `>=7.0.3`        | no        | `ext-gd`, `ext-mbstring` |                                                                                                |                           |
-| **v1**  | [`^1.0`](https://github.com/chillerlan/php-qrcode/tree/v2.0.x-php5) | `>=5.6`          | no        | `ext-gd`, `ext-mbstring` |                                                                                                | please let PHP 5 die!     |
-
-PSA: [PHP versions < 8.0 are EOL](https://www.php.net/supported-versions.php) and therefore the respective `QRCode` versions are also no longer supported!
-
-### ImageMagick
-
-Please follow the installation guides for your operating system:
-- ImageMagick: https://imagemagick.org/script/download.php
-- PHP `ext-imagick`: https://github.com/Imagick/imagick
